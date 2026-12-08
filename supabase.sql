@@ -21,6 +21,9 @@ begin
   insert into gpm_members (project_id, user_id, email, role) values (v, auth.uid(), auth.jwt() ->> 'email', 'member') on conflict do nothing;
   return v;
 end $$;
+-- permisos de acceso para los usuarios conectados (necesario en proyectos nuevos de Supabase)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.gpm_horas_cfg, public.gpm_horas_entries, public.gpm_projects, public.gpm_members to authenticated;
 grant execute on function public.gpm_is_member(text) to authenticated;
 grant execute on function public.gpm_join(text) to authenticated;
 alter table public.gpm_horas_cfg enable row level security;

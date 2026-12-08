@@ -1,1 +1,1 @@
-{"version": "3.7.0", "notes": "Proyectos compartidos en equipo con invitación por email, perfil al contar, horas por perfil y miembro, y crear cuenta desde la app."}
+{"version": "3.7.1", "notes": "Corrige el error «permission denied» de Supabase: el script SQL da ahora los permisos a las tablas."}
