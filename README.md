@@ -23,6 +23,8 @@ Funciona en el navegador, se instala como aplicación en Windows y Mac, funciona
 | **Propuestas** | Presentación para clientes en PDF y PowerPoint con tu logo y el del cliente: objetivo, alcance, entregables, fases, beneficios e inversión. |
 | **Informes** | Informe al cerrar un proyecto y listado de horas en PDF con pausas, motivos y notas. |
 | **Nube** | Usuario y contraseña de Supabase: el mismo histórico en cualquier ordenador. |
+| **Equipo** | Comparte un proyecto e invita por email: cada miembro se une con un código, elige su perfil y sus horas se suman al avance global del proyecto en directo. |
+| **Perfiles** | Planifica con varios recursos (perfil, descripción, nómina oculta y dedicación) y al contar elige con qué perfil trabajas. |
 
 ---
 
@@ -58,7 +60,18 @@ La versión instalada se ve en el pie de la app. **No cambies el nombre del repo
 
 1. En tu proyecto de Supabase: **SQL Editor → New query**, pega el script (en la app: *Maestro → Conexión en la nube → Copiar script SQL*) y pulsa **Run**. Crea las tablas `gpm_horas_cfg` y `gpm_horas_entries` con seguridad por filas: cada usuario solo ve sus datos.
 2. **Authentication → Users → Add user → Create new user**, con *Auto Confirm User* marcado.
-3. En la app: *Maestro → Conexión en la nube*, entra con ese email y contraseña. El botón **Comprobar conexión** revisa servidor, clave, inicio con email y tablas.
+3. En la app: *Maestro → Conexión en la nube*, entra con ese email y contraseña (o pulsa **Crear cuenta**). El botón **Comprobar conexión** revisa servidor, clave, inicio con email y tablas.
+
+> Si actualizas desde una versión anterior a la 3.7, **vuelve a ejecutar el script SQL** (está también en `supabase.sql`): añade las tablas de proyectos compartidos y no borra nada.
+
+### Trabajar en equipo
+
+1. En **Proyectos**, pulsa **Compartir** en el proyecto. Se crea un código `T360-XXXXXX`.
+2. Escribe los emails de tu equipo y pulsa **Enviar invitación por email** (o **Copiar invitación**). El mensaje incluye el enlace a la app, a la extensión y el código.
+3. Cada persona entra en la nube con su usuario (o **Crear cuenta**) y pulsa **Unirme a un proyecto** con el código.
+4. Al contar, cada uno elige su perfil. Todos ven el avance global: horas por perfil, por miembro, coste y % frente a lo planificado. Solo el propietario cambia la planificación.
+
+Para que la gente pueda crear su propia cuenta, en Supabase deja activado *Authentication → Sign In / Providers → Allow new users to sign up*. Si además está activado *Confirm email*, recibirán un correo para confirmar la cuenta antes de entrar.
 
 La *publishable key* de Supabase es pública por diseño: lo que protege los datos son las reglas de seguridad por filas que crea el script. Nunca pongas en la app la clave *secret* ni la *service_role*.
 
@@ -72,6 +85,7 @@ La *publishable key* de Supabase es pública por diseño: lo que protege los dat
 | `sw.js` | Funcionamiento sin conexión y actualizaciones |
 | `manifest.webmanifest` | Instalación como aplicación (nombre, iconos, colores) |
 | `version.json` | Versión publicada, para el aviso de actualización |
+| `supabase.sql` | Script para crear o actualizar las tablas en Supabase |
 | `lib/` | Generación de PDF y PowerPoint (jsPDF, jsPDF-AutoTable, PptxGenJS) |
 | `icons/`, `favicon.ico` | Iconos de la app, pestañas, favoritos y barra de tareas |
 | `Time360.html` | Versión de un solo archivo para usar sin instalar |
