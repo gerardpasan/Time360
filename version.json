@@ -1,1 +1,1 @@
-{"version": "3.7.1", "notes": "Corrige el error «permission denied» de Supabase: el script SQL da ahora los permisos a las tablas."}
+{"version": "3.7.2", "notes": "Instrucciones de instalación en el móvil (iPhone y Android) e icono para la pantalla de inicio."}
