@@ -31,12 +31,16 @@ Funciona en el navegador, se instala como aplicación en Windows y Mac, funciona
 ## Publicar en GitHub Pages
 
 1. Crea un repositorio **público** llamado `time360`.
-2. **Add file → Upload files** y sube **el contenido** de la carpeta `Time360` (no la carpeta): `index.html` y `sw.js` deben quedar en la raíz, con las carpetas `lib` e `icons`.
+2. **Add file → Upload files** y sube **todos los archivos** de la carpeta `Time360` (no la carpeta): todos van en la raíz, al lado de `index.html`. No hay subcarpetas.
 3. **Commit changes**.
 4. **Settings → Pages** → *Deploy from a branch* → rama `main`, carpeta `/(root)` → **Save**.
 5. En 1–2 minutos estará en `https://TU_USUARIO.github.io/time360/`.
 
-## Instalar en el ordenador
+## Instalar en el móvil y en el ordenador
+
+Pulsa **Descarga App** en la cabecera de la app: te guía en 3 pasos y comprueba que en GitHub están todos los archivos del logo. Si alguno sale con ✗, súbelo a la raíz del repositorio.
+
+### En el ordenador
 
 1. Abre la dirección en **Chrome** o **Edge**.
 2. Pulsa **Instalar** (icono de la barra de direcciones o pestaña *Instalar* de la app).
@@ -86,8 +90,8 @@ La *publishable key* de Supabase es pública por diseño: lo que protege los dat
 | `manifest.webmanifest` | Instalación como aplicación (nombre, iconos, colores) |
 | `version.json` | Versión publicada, para el aviso de actualización |
 | `supabase.sql` | Script para crear o actualizar las tablas en Supabase |
-| `lib/` | Generación de PDF y PowerPoint (jsPDF, jsPDF-AutoTable, PptxGenJS) |
-| `icons/`, `favicon.ico` | Iconos de la app, pestañas, favoritos y barra de tareas |
+| `jspdf.umd.min.js`, `jspdf.plugin.autotable.min.js`, `pptxgen.bundle.js` | Generación de PDF y PowerPoint |
+| `icon-192.png`, `icon-512.png`, `maskable-192.png`, `maskable-512.png`, `apple-touch-icon.png`, `favicon.ico`, `favicon-32.png` | Logo de la app en el móvil, el ordenador, las pestañas y los favoritos |
 | `Time360.html` | Versión de un solo archivo para usar sin instalar |
 | `Time360-extension.zip` | Extensión para Chrome y Edge |
 
