@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://tvfcohlmputcscmqyllw.supabase.co; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Time360 by GpM1978</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -551,7 +552,7 @@ var GPM = (function () {
   function entryRes(S, e) { var p = S.cfg.projects.find(function (x) { return x.id === e.pid; }), rs = p && p.plan && p.plan.resources || []; var r = rs.filter(function (x) { return x.id === e.rid; })[0]; return r ? (r.name || '') : ''; }
 
   /* ---------- operaciones del contador ---------- */
-  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function uid() { var a = new Uint32Array(2); crypto.getRandomValues(a); return Date.now().toString(36) + a[0].toString(36) + a[1].toString(36).slice(0, 4); }
   function stopWork(S, P, at, why) {
     var r = S.cfg.running; if (!r) return null; var now = Date.now();
     var end = Math.max(r.start, Math.min(at || now, now)), e = null;
@@ -1658,7 +1659,7 @@ function cloudSync() {
 function myUid() { return CL.session && CL.session.user && CL.session.user.id; }
 function projData(p) { var pl = p.plan ? JSON.parse(JSON.stringify(p.plan)) : null; if (pl) { delete pl.pres; if (isOwner(p)) (pl.resources || []).forEach(function (r) { if (r.me) { r.me = false; r.owner = true; r.rateH = G.rate(S.cfg); if (!r.name || r.name === 'Yo') r.name = 'Responsable del proyecto'; } }); } return { name: p.name, client: p.client || '', color: p.color, status: p.status, closedAt: p.closedAt || null, plan: pl }; }
 function isOwner(p) { return !p.shared || p.shared.owner === myUid(); }
-function newCode() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', c = ''; for (var i = 0; i < 6; i++) c += a[Math.floor(Math.random() * a.length)]; return 'T360-' + c; }
+function newCode() { var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(10), c = ''; crypto.getRandomValues(r); for (var i = 0; i < 10; i++) c += a[r[i] % 32]; return 'T360-' + c; }
 function teamSync() {
   var uid = myUid(); if (!uid) return Promise.resolve(false); var changed = false;
   // 1) subir cambios de los proyectos compartidos que son míos
@@ -1732,7 +1733,7 @@ function shareDialog(p) {
 }
 function joinDialog() {
   if (!cloudOk() || !CL.session) { modal('<h2>Unirme a un proyecto</h2><p>Primero entra en la nube con tu usuario (Maestro → Conexión en la nube). Si no tienes, pulsa «Crear cuenta» allí.</p>', [['Ir a la conexión', 'pri', function () { location.hash = 'maestro'; }], ['Cancelar', 'ghost', null]]); return; }
-  modal('<h2>Unirme a un proyecto</h2><p class="mut" style="margin-top:0">Escribe el código que te han enviado en la invitación.</p><label for="jnCode">Código</label><input id="jnCode" placeholder="T360-XXXXXX" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">',
+  modal('<h2>Unirme a un proyecto</h2><p class="mut" style="margin-top:0">Escribe el código que te han enviado en la invitación.</p><label for="jnCode">Código</label><input id="jnCode" placeholder="T360-XXXXXXXXXX" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">',
     [['Unirme', 'pri', function () { var c = $('jnCode').value.trim().toUpperCase(); if (!c) return; toast('Uniéndote…'); joinProject(c).then(function (pid) { var p = S.cfg.projects.find(function (x) { return x.id === pid; }); renderAll(); toast('Te has unido a «' + (p ? p.name : 'el proyecto') + '». Tus horas en este proyecto se sumarán al equipo.'); if (p && projRes(p.id).length) shareDialog(p); }, function (e) { toast(/no válido|not valid/i.test(e.message) ? 'Ese código no existe. Revísalo.' : e.message); }); }], ['Cancelar', 'ghost', null]], 'join');
   setTimeout(function () { var i = $('jnCode'); if (i) i.focus(); }, 50);
 }
