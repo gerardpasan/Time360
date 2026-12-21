@@ -1,5 +1,9 @@
 # Time360 by GpM1978
 
+**Time360** forma parte de **[Appsis360](https://appsis360.com)**, el catálogo de apps de Gerard Pasan Mora.
+
+Usar la app: [time360.appsis360.com](https://time360.appsis360.com) · Ficha y capturas: [appsis360.com/apps/time360/](https://appsis360.com/apps/time360/) · Manual: [appsis360.com/apps/time360/manual/](https://appsis360.com/apps/time360/manual/)
+
 **Time360** es una aplicación para controlar en tiempo real las horas que dedicas a cada proyecto y lo que cuestan, planificar proyectos con el calendario laboral y preparar propuestas profesionales para tus clientes.
 
 Funciona en el navegador, se instala como aplicación en Windows y Mac, funciona sin conexión y sincroniza tus datos entre ordenadores con Supabase.
