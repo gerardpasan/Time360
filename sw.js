@@ -1,6 +1,6 @@
 /* Time360 by GpM1978 — service worker: funciona sin conexión y se actualiza al publicar una versión nueva */
-var VERSION = 't360-3.10.0-20261210180123';
-var CORE = ['./', 'index.html', 'manifest.webmanifest', 'jspdf.umd.min.js', 'jspdf.plugin.autotable.min.js', 'pptxgen.bundle.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+var VERSION = 't360-3.10.0-20261210180123-uso1';
+var CORE = ['./', 'index.html', 'manifest.webmanifest', 'jspdf.umd.min.js', 'jspdf.plugin.autotable.min.js', 'pptxgen.bundle.js', 'uso360.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
