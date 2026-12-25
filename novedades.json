@@ -1,5 +1,14 @@
 [
  {
+  "version": "3.10.3",
+  "fecha": "25/12/2026",
+  "titulo": "Elige tus colores",
+  "cambios": [
+   "Nuevo botón 🎨 en la cabecera: elige entre el azul marino de siempre, Grafito, Bosque y Día (clara).",
+   "Tu elección se guarda en este dispositivo."
+  ]
+ },
+ {
   "version": "3.10.2",
   "fecha": "25/12/2026",
   "titulo": "Tu privacidad, a la vista",
