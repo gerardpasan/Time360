@@ -1,11 +1,11 @@
 [
  {
-  "version": "3.10.4",
+  "version": "3.10.5",
   "fecha": "27/12/2026",
   "titulo": "Más fácil de usar",
   "cambios": [
    "El botón atrás del móvil ahora cierra la ventana abierta o te devuelve a la pantalla anterior, sin salirte de la app. En la pantalla principal te avisa antes de salir.",
-   "En la ventana 🎨 ahora también eliges el tamaño de letra (normal, grande o muy grande). También desde «Letra grande» en el pie."
+   "Pie más corto, para que se vea entero en móviles pequeños."
   ]
  },
  {
