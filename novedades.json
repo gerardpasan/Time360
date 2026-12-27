@@ -1,5 +1,14 @@
 [
  {
+  "version": "3.10.8",
+  "fecha": "27/12/2026",
+  "titulo": "Botón atrás corregido",
+  "cambios": [
+   "El botón «Ir a la conexión» ya te lleva a Maestro; antes a veces te devolvía a la pantalla anterior.",
+   "El botón atrás ya cierra las ventanas abiertas en cualquier pestaña."
+  ]
+ },
+ {
   "version": "3.10.7",
   "fecha": "27/12/2026",
   "titulo": "Saludo más tranquilo",
